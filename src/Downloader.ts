@@ -72,6 +72,9 @@ export class Downloader extends EventEmitter<DownloaderEvents> {
 				/* cspell: disable-next-line */
 				"--sponsorblock-remove",
 				"sponsor",
+				/* cspell: disable-next-line */
+				"--sponsorblock-mark",
+				"selfpromo",
 				"--embed-subs",
 				"--sub-langs",
 				"en,-live_chat",
