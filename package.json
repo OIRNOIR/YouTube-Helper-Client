@@ -1,0 +1,28 @@
+{
+	"name": "Youtube-Helper-Client",
+	"version": "1.0.0",
+	"description": "Client for a self-hosted YouTube TUI",
+	"main": "src/index.ts",
+	"scripts": {
+		"run": "node ./src/index.ts",
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"lint": "biome check . --write && biome lint --error-on-warnings",
+		"style:check": "biome ci . --error-on-warnings && biome lint --error-on-warnings",
+		"typecheck": "tsc --noEmit -p tsconfig.json"
+	},
+	"keywords": [],
+	"author": "OIRNOIR",
+	"license": "GPL-3.0",
+	"type": "module",
+	"dependencies": {
+		"ansi-regex": "6.6.0",
+		"emoji-regex": "11.0.0",
+		"string-width": "9.0.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@types/node": "26.6.12",
+		"typescript": "7.1.2"
+	},
+	"packageManager": "pnpm@12.30.1"
+}

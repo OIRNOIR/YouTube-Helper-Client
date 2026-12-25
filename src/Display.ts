@@ -20,11 +20,13 @@ function trueUnicodeWidth(str: string) {
 	return unicodeWidth(str.replaceAll(ansiRegex(), ""));
 }
 
-export enum Screen {
-	VIDEO_LIST = "VIDEO_LIST",
-	DOWNLOAD_QUEUE = "DOWNLOAD_QUEUE",
-	DOWNLOAD_LOGS = "DOWNLOAD_LOGS"
-}
+export const Screen = {
+	VIDEO_LIST: "VIDEO_LIST",
+	DOWNLOAD_QUEUE: "DOWNLOAD_QUEUE",
+	DOWNLOAD_LOGS: "DOWNLOAD_LOGS"
+} as const;
+
+export type Screen = (typeof Screen)[keyof typeof Screen];
 
 export class Display extends EventEmitter<DisplayEvents> {
 	activeScreen: Screen;
@@ -86,7 +88,7 @@ export class Display extends EventEmitter<DisplayEvents> {
 	}
 
 	get maxDownloadLogOffset() {
-		const { rows: height } = Deno.consoleSize();
+		const height = process.stdout.rows ?? 24;
 		const lines = this.downloadLogBuffer.split("\n").length;
 		return lines - (height - 3 * MARGIN_VERTICAL - 1);
 	}
@@ -234,7 +236,7 @@ export class Display extends EventEmitter<DisplayEvents> {
 	}
 
 	get pageHeight() {
-		const { rows: height } = Deno.consoleSize();
+		const height = process.stdout.rows ?? 24;
 		return height - MARGIN_VERTICAL * 3 - 3;
 	}
 
@@ -244,7 +246,8 @@ export class Display extends EventEmitter<DisplayEvents> {
 			stdout = `${stdout}${str}`;
 		}
 
-		const { columns: width, rows: height } = Deno.consoleSize();
+		const width = process.stdout.columns ?? 80;
+		const height = process.stdout.rows ?? 24;
 
 		let screenScrollTop = 0;
 		let screenScrollBottom = 0;

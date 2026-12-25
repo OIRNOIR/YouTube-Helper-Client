@@ -1,0 +1,19 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"types": ["node"],
+		"declaration": true,
+		"emitDeclarationOnly": true,
+		"strict": true,
+		"skipLibCheck": true,
+		"declarationMap": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"erasableSyntaxOnly": true
+	},
+	"include": ["src/**/*.ts"],
+	"exclude": ["dist/**", "node_modules/**"]
+}

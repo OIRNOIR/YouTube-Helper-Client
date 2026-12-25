@@ -59,16 +59,14 @@ const filterTypes = {
 const QUIT_CHAR_SEQUENCES = ["\u0003", "\u0004", "\u001C"];
 
 async function writeClipboard(data: string): Promise<undefined> {
-	const encoder = new TextEncoder();
-	const osc = encoder.encode(`\x1b]52;c;${btoa(`${data}`)}\x07`);
-	const writer = Deno.stdout.writable.getWriter();
-	const promise = writer.write(osc);
-	writer.releaseLock();
-	try {
-		await promise;
-	} catch {
-		// ignored
-	}
+	const osc = `\x1b]52;c;${btoa(`${data}`)}\x07`;
+	await new Promise<void>((resolve) => {
+		try {
+			process.stdout.write(osc, () => resolve());
+		} catch {
+			resolve();
+		}
+	});
 }
 
 function getFilteredData(dataInput?: Video[]) {
@@ -183,8 +181,8 @@ function restoreTerminal() {
 }
 
 process.on("exit", restoreTerminal);
-Deno.addSignalListener("SIGINT", () => process.exit(130));
-Deno.addSignalListener("SIGTERM", () => process.exit(143));
+process.on("SIGINT", () => process.exit(130));
+process.on("SIGTERM", () => process.exit(143));
 
 function quit(): void {
 	restoreTerminal();
@@ -1616,7 +1614,7 @@ async function main() {
 		}
 	});
 
-	Deno.addSignalListener("SIGWINCH", () => {
+	process.on("SIGWINCH", () => {
 		display.writeFrame();
 	});
 }

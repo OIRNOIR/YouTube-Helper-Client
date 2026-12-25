@@ -13,40 +13,43 @@ jobs:
     typecheck:
         name: Typecheck
         timeout-minutes: 15
-        runs-on: deno
+        runs-on: debian
         steps:
-            - name: Log Deno Version
-              run: deno --version
-
             - name: Check out code
               uses: actions/checkout@v7.0.1
               with:
                   submodules: true
 
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v6
+
             - name: Install dependencies
-              run: deno install
+              run: pnpm install
               shell: bash
 
             - name: Run Check
-              run: deno task typecheck
+              run: pnpm run typecheck
               env:
                   CI: 1
 
     stylecheck:
         name: Style Check
         timeout-minutes: 15
-        runs-on: deno
+        runs-on: debian
         steps:
             - name: Check out code
               uses: actions/checkout@v7.0.1
               with:
                   submodules: true
 
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v6
+
             - name: Install dependencies
-              run: deno install
+              run: pnpm install
               shell: bash
 
             - name: Run Check
-              run: deno task style:check
+              run: pnpm run style:check
               env:
                   CI: 1

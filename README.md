@@ -18,12 +18,14 @@ This assumes you have a basic understanding of the CLI and already have a server
 1. Clone this repository into a directory somewhere on your local machine, then cd to it in a terminal.
 
 2. Install dependencies:
-    - [Deno](https://deno.com/)
+    - [NodeJS](https://nodejs.org/)
+        - Node >= 24 is required for proper TS type-stripping support
+    - [PNPM](https://pnpm.io/)
     - [yt-dlp](https://github.com/yt-dlp/yt-dlp/)
     - [FFmpeg](https://ffmpeg.org/)
 
-3. Install Deno packages:
-    - `deno install`
+3. Install PNPM packages:
+    - `pnpm install`
 
 4. Create config file
     - `cp config.json.example config.json`
@@ -36,14 +38,14 @@ This assumes you have a basic understanding of the CLI and already have a server
 Start the client with:
 
 ```bash
-deno run ./src/index.ts
+node ./src/index.ts
 ```
 
 If you wish to set an alias for this command (for instance, if you wish to alias the command `yt` to
 running this program), you can add an alias to your .bashrc or equivalent:
 
 ```bash
-alias yt="deno run /path/to/YouTube-Helper-Client/src/index.ts"
+alias yt="node /path/to/YouTube-Helper-Client/src/index.ts"
 ```
 
 ## Features
@@ -73,7 +75,7 @@ Instead, contributions may be proposed on [Codeberg](https://codeberg.org/OIRNOI
 that this Codeberg repo does not support automated CI. You should ensure that your code compiles and is correctly styled
 before opening a pull request:
 
-- Run `deno run lint` to format the code and ensure it is free of certain code smells. There should be no errors.
-- Run `deno run typecheck` to ensure that the TypeScript compiles completely. There should be no errors.
+- Run `pnpm run lint` to format the code and ensure it is free of certain code smells. There should be no errors.
+- Run `pnpm run typecheck` to ensure that the TypeScript compiles completely. There should be no errors.
 
 AI-generated contributions will not be accepted.
